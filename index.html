@@ -212,6 +212,8 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     window.scrollTo(0, 0);
   }
   window.addEventListener('hashchange', route);
+  // 첫 진입은 항상 주태겸 프로필부터 (남아있는 #home, #a1 등 무시)
+  try { history.replaceState(null, '', location.pathname + location.search + '#profile'); } catch (e) {}
   route();
 })();
 </script>
